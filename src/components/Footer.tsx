@@ -9,18 +9,19 @@ const Footer = () => {
     { name: 'About', href: '#about' },
     { name: 'Experience', href: '#experience' },
     { name: 'Projects', href: '#projects' },
+    { name: 'Research', href: '#research' },
     { name: 'Contact', href: '#contact' }
   ];
 
   return (
     <footer className="bg-muted/20 border-t border-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_auto] lg:grid-cols-3 gap-6 md:gap-8">
           {/* Brand */}
           <div className="space-y-4">
             <h3 className="text-xl sm:text-2xl font-bold">Siddharth</h3>
             <p className="text-muted-foreground max-w-sm text-sm sm:text-base">
-              Building scalable applications and intuitive interfaces with modern web technologies.
+              Building scalable web and mobile applications, and applying machine learning to real-world problems.
             </p>
             <div className="flex space-x-4">
               <a
@@ -42,7 +43,7 @@ const Footer = () => {
                 <Linkedin className="w-5 h-5" />
               </a>
               <a
-                href="mailto:siddharthabhi2301@gmail.com"
+                href="mailto:siddharthxabhimanyu@gmail.com"
                 className="w-10 h-10 bg-background rounded-lg flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-primary/10 transition-colors"
                 aria-label="Email"
               >
@@ -72,7 +73,7 @@ const Footer = () => {
           <div className="space-y-4">
             <h4 className="font-semibold">Get in Touch</h4>
             <div className="space-y-2 text-muted-foreground text-sm sm:text-base">
-              <p>siddharthabhi2301@gmail.com</p>
+              <p>siddharthxabhimanyu@gmail.com</p>
               <p>+91 6302701309</p>
               <p>Hyderabad, Telangana, India</p>
             </div>

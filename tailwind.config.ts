@@ -28,6 +28,7 @@ export default {
 				ring: 'hsl(var(--ring))',
 				background: 'hsl(var(--background))',
 				foreground: 'hsl(var(--foreground))',
+				brand: 'hsl(var(--brand) / <alpha-value>)',
 				primary: {
 					DEFAULT: 'hsl(var(--primary))',
 					foreground: 'hsl(var(--primary-foreground))'
@@ -66,6 +67,9 @@ export default {
 					border: 'hsl(var(--sidebar-border))',
 					ring: 'hsl(var(--sidebar-ring))'
 				}
+			},
+			boxShadow: {
+				lift: '0 1px 2px hsl(222 47% 11% / 0.04), 0 18px 40px -16px hsl(222 47% 11% / 0.18)'
 			},
 			borderRadius: {
 				lg: 'var(--radius)',
@@ -108,13 +112,26 @@ export default {
 						transform: 'scale(1)',
 						opacity: '1'
 					}
+				},
+				rise: {
+					from: { opacity: '0', transform: 'translateY(24px)' }
+				},
+				reveal: {
+					from: { clipPath: 'inset(0 0 100% 0 round 1rem)' },
+					to: { clipPath: 'inset(0 0 0 0 round 1rem)' }
+				},
+				drift: {
+					'50%': { transform: 'translateY(-8px)' }
 				}
 			},
 			animation: {
 				'accordion-down': 'accordion-down 0.2s ease-out',
 				'accordion-up': 'accordion-up 0.2s ease-out',
 				'fade-in': 'fade-in 0.3s ease-out',
-				'scale-in': 'scale-in 0.2s ease-out'
+				'scale-in': 'scale-in 0.2s ease-out',
+				rise: 'rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards',
+				reveal: 'reveal 1.1s cubic-bezier(0.16, 1, 0.3, 1) backwards',
+				drift: 'drift 6s ease-in-out infinite'
 			}
 		}
 	},

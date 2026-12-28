@@ -17,11 +17,14 @@ const Contact = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    // shortcut: the visitor's email app does the sending, add a form backend if messages must arrive without one
+    const subject = encodeURIComponent(`Portfolio message from ${formData.name}`);
+    const body = encodeURIComponent(`${formData.message}\n\n${formData.name}\n${formData.email}`);
+    window.location.href = `mailto:siddharthxabhimanyu@gmail.com?subject=${subject}&body=${body}`;
     toast({
-      title: "Message Sent!",
-      description: "Thank you for reaching out. I'll get back to you soon!",
+      title: "One more step",
+      description: "Your message is ready in your email app. Press send there to finish.",
     });
-    setFormData({ name: '', email: '', message: '' });
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -35,8 +38,8 @@ const Contact = () => {
     {
       icon: <Mail className="w-6 h-6" />,
       label: 'Email',
-      value: 'siddharthabhi2301@gmail.com',
-      href: 'mailto:siddharthabhi2301@gmail.com'
+      value: 'siddharthxabhimanyu@gmail.com',
+      href: 'mailto:siddharthxabhimanyu@gmail.com'
     },
     {
       icon: <Phone className="w-6 h-6" />,
@@ -48,7 +51,7 @@ const Contact = () => {
       icon: <MapPin className="w-6 h-6" />,
       label: 'Location',
       value: 'Hyderabad, Telangana, India',
-      href: '#'
+      href: 'https://www.google.com/maps/search/?api=1&query=Hyderabad%2C+Telangana'
     }
   ];
 
@@ -57,22 +60,22 @@ const Contact = () => {
       icon: <Github className="w-6 h-6" />,
       label: 'GitHub',
       href: 'https://github.com/Siddharth-2323',
-      color: 'hover:text-gray-900'
+      color: 'hover:text-foreground'
     },
     {
       icon: <Linkedin className="w-6 h-6" />,
       label: 'LinkedIn',
       href: 'https://linkedin.com/in/siddharthabhimanyu',
-      color: 'hover:text-blue-600'
+      color: 'hover:text-brand'
     }
   ];
 
   return (
-    <section id="contact" className="py-20">
+    <section id="contact" className="py-16 lg:py-24 bg-muted/40">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
+        <div className="text-center mb-12 lg:mb-16">
           <h2 className="text-4xl md:text-5xl font-bold mb-4">Let's Connect</h2>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+          <p className="text-lg sm:text-xl text-muted-foreground max-w-3xl mx-auto">
             Ready to bring your ideas to life? Let's discuss your next project and create something amazing together.
           </p>
         </div>
@@ -97,12 +100,12 @@ const Contact = () => {
                       href={info.href}
                       className="flex items-center space-x-4 group"
                     >
-                      <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
+                      <div className="flex-shrink-0 w-12 h-12 bg-brand/10 rounded-lg flex items-center justify-center text-brand group-hover:bg-brand group-hover:text-primary-foreground transition-colors">
                         {info.icon}
                       </div>
                       <div>
                         <p className="font-medium text-muted-foreground">{info.label}</p>
-                        <p className="text-lg font-semibold group-hover:text-primary transition-colors">
+                        <p className="sm:text-lg font-semibold [overflow-wrap:anywhere] group-hover:text-brand transition-colors">
                           {info.value}
                         </p>
                       </div>
@@ -120,7 +123,8 @@ const Contact = () => {
                   <a
                     key={index}
                     href={social.href}
-                    className={`w-12 h-12 bg-muted rounded-lg flex items-center justify-center text-muted-foreground transition-colors ${social.color}`}
+                    aria-label={social.label}
+                    className={`w-12 h-12 bg-card border border-border rounded-lg flex items-center justify-center text-muted-foreground transition-colors ${social.color}`}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
@@ -132,7 +136,7 @@ const Contact = () => {
           </div>
 
           {/* Contact Form */}
-          <Card className="p-8">
+          <Card className="p-6 sm:p-8">
             <CardContent className="p-0">
               <h3 className="text-2xl font-bold mb-6">Send a Message</h3>
               <form onSubmit={handleSubmit} className="space-y-6">
@@ -179,7 +183,7 @@ const Contact = () => {
                     value={formData.message}
                     onChange={handleChange}
                     placeholder="Tell me about your project or just say hello..."
-                    rows={6}
+                    rows={9}
                     className="w-full"
                   />
                 </div>
